@@ -1,0 +1,47 @@
+# Binaries
+pr-bot
+pr-bot.exe
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Go
+*.test
+*.out
+go.work
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Config files with secrets
+config.yaml
+.env
+
+# Output files
+pr-*-review.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+prbot-venv/
+.pr-bot/config.yaml
+configs/config.yaml

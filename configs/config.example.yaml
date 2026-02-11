@@ -1,0 +1,71 @@
+# Example configuration for PR Bot
+
+# GitHub API Configuration
+github:
+  token: "your_github_token_here"  # Generate at: https://github.com/settings/tokens
+
+# LLM Configuration
+llm:
+  provider: "gemini"  # Options: gemini, ollama, grok
+  api_key: "your_api_key_here"  # Required for gemini and grok
+  model: "gemini-1.5-pro"  # Model to use (provider-specific)
+
+  # Optional: Provider-specific options
+  options:
+    base_url: "http://localhost:11434"  # For Ollama only
+
+# Python Service Configuration
+python_service:
+  url: "http://localhost:8000"  # Python FastAPI service URL
+
+# Review Configuration
+review:
+  custom_instructions: |
+    Please pay special attention to:
+    - Security vulnerabilities
+    - Performance optimizations
+    - Code maintainability
+
+# Output Configuration
+output:
+  directory: ""  # Leave empty to save in current directory, or specify path
+
+# ------------------------------------------------------------
+# Provider-Specific Examples:
+# ------------------------------------------------------------
+
+# For Google Gemini (default):
+# llm:
+#   provider: "gemini"
+#   api_key: "YOUR_GOOGLE_API_KEY"  # Get from: https://makersuite.google.com/app/apikey
+#   model: "gemini-1.5-pro"  # Options: gemini-1.5-pro, gemini-1.5-flash, gemini-2.0-flash-exp
+#
+# Note: gemini-1.5-flash is faster but less capable than gemini-1.5-pro
+#       Free tier has rate limits: https://ai.google.dev/gemini-api/docs/rate-limits
+
+# For Ollama (local):
+# llm:
+#   provider: "ollama"
+#   model: "llama3"  # or codellama, mistral, etc.
+#   options:
+#     base_url: "http://localhost:11434"
+
+# For Grok:
+# llm:
+#   provider: "grok"
+#   api_key: "YOUR_XAI_API_KEY"
+#   model: "grok-beta"
+
+# ------------------------------------------------------------
+# Troubleshooting:
+# ------------------------------------------------------------
+#
+# Rate Limit Issues:
+# - Gemini free tier: 15 RPM, 1 million TPM, 1500 RPD
+# - If you hit rate limits, wait ~60 seconds or use gemini-1.5-flash (higher limits)
+# - Consider upgrading to paid tier for higher limits
+#
+# Model Names:
+# - Use "gemini-1.5-pro" (not "gemini-2.5-pro")
+# - Use "gemini-1.5-flash" for faster, cheaper option
+# - Check latest models at: https://ai.google.dev/models/gemini
